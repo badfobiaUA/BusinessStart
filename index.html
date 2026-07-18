@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Craft & Code — Web Design Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#22242A;
+    --paper:#ECE5D3;
+    --paper-2:#E3DBC6;
+    --brass:#96742E;
+    --brass-deep:#6E5321;
+    --oxblood:#6E2A32;
+    --line: rgba(34,36,42,0.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Serif 4', serif;
+    font-size:18px;
+    line-height:1.65;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--brass-deep);
+    margin:0 0 14px;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    margin:0;
+    color:var(--ink);
+  }
+  a{color:var(--ink);}
+  hr.rule{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:0;
+  }
+
+  /* Nav */
+  header{
+    position:sticky; top:0; z-index:10;
+    background:rgba(236,229,211,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:20px;
+    letter-spacing:0.01em;
+    text-decoration:none;
+  }
+  .logo em{font-style:italic; color:var(--brass-deep);}
+  .navlinks{display:flex; gap:32px; font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.04em;}
+  .navlinks a{text-decoration:none; color:var(--ink); opacity:0.75;}
+  .navlinks a:hover{opacity:1; color:var(--brass-deep);}
+
+  /* Hero */
+  .hero{
+    position:relative;
+    padding:110px 0 90px;
+    overflow:hidden;
+  }
+  .hero-amp{
+    position:absolute;
+    top:-90px; right:-10px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:420px;
+    color:var(--paper-2);
+    line-height:1;
+    z-index:0;
+    user-select:none;
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:1; max-width:640px;}
+  .hero h1{font-size:56px; line-height:1.08; letter-spacing:-0.01em;}
+  .hero h1 em{font-style:italic; color:var(--brass-deep);}
+  .hero p.lede{
+    margin:26px 0 36px;
+    font-size:20px;
+    color:#3c3e44;
+    max-width:520px;
+  }
+  .btn-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-decoration:none;
+    padding:13px 24px;
+    border:1px solid var(--ink);
+    border-radius:2px;
+    color:var(--ink);
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .btn.primary{background:var(--ink); color:var(--paper);}
+  .btn.primary:hover{background:var(--brass-deep); border-color:var(--brass-deep);}
+  .btn.ghost:hover{background:var(--ink); color:var(--paper);}
+
+  /* Section shell */
+  section{padding:70px 0;}
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:40px; flex-wrap:wrap; gap:10px;
+  }
+  .section-head h2{font-size:30px;}
+
+  /* Approach */
+  .approach-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:36px;
+  }
+  .approach-item .eyebrow{margin-bottom:10px;}
+  .approach-item h3{font-size:20px; margin-bottom:10px; font-weight:500;}
+  .approach-item p{color:#4a4c52; font-size:16px; margin:0;}
+
+  /* About */
+  .about p{color:#3c3e44; font-size:18px; max-width:640px;}
+
+  /* Contact */
+  .contact-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start;
+  }
+  .seal{
+    width:96px; height:96px; border-radius:50%;
+    border:1.5px solid var(--brass-deep);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size:28px; color:var(--brass-deep);
+    margin-bottom:22px;
+  }
+  .contact-direct p{margin:0 0 6px; font-size:16px;}
+  .contact-direct a{color:var(--brass-deep); text-decoration:none; border-bottom:1px solid var(--brass-deep);}
+  form{display:flex; flex-direction:column; gap:16px;}
+  label{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    letter-spacing:0.06em; text-transform:uppercase; color:#5a5c62;
+    margin-bottom:6px; display:block;
+  }
+  input, textarea{
+    width:100%;
+    font-family:'Source Serif 4', serif;
+    font-size:16px;
+    padding:11px 12px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:2px;
+    color:var(--ink);
+  }
+  input:focus, textarea:focus{outline:none; border-color:var(--brass-deep);}
+  textarea{resize:vertical; min-height:110px;}
+  .form-status{font-size:14px; color:var(--brass-deep); font-style:italic; min-height:20px;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:34px 0;
+  }
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+  footer p{margin:0; font-size:13px; color:#6b6d72; font-family:'IBM Plex Mono', monospace;}
+
+  @media (max-width:760px){
+    .hero-amp{font-size:260px; top:-40px;}
+    .hero h1{font-size:40px;}
+    .approach-grid, .contact-grid{grid-template-columns:1fr;}
+    .navlinks{gap:18px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">Craft <em>&amp;</em> Code</a>
+    <div class="navlinks">
+      <a href="#approach">Approach</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-amp">&amp;</div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Web design studio</p>
+    <h1>Websites built with <em>craft</em>, run on solid code.</h1>
+    <p class="lede">I design and build clean, considered websites for people who care how their work is presented online — from first sketch to the finished, working site.</p>
+    <div class="btn-row">
+      <a href="#contact" class="btn primary">Start a project</a>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How a project runs</h2>
+    </div>
+    <div class="approach-grid">
+      <div class="approach-item">
+        <p class="eyebrow">Design</p>
+        <h3>A look that fits</h3>
+        <p>We start from your content and your audience, not a template — so the site looks like no one else's.</p>
+      </div>
+      <div class="approach-item">
+        <p class="eyebrow">Build</p>
+        <h3>Built to last</h3>
+        <p>Clean, fast, responsive code — the site works as well on a phone as it does on a desktop.</p>
+      </div>
+      <div class="approach-item">
+        <p class="eyebrow">Refine</p>
+        <h3>Fine-tuned together</h3>
+        <p>We revise together until it's right, then hand over a site you can keep and update on your own.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="about">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>About</h2>
+    </div>
+    <p>I'm a web designer who builds websites for small businesses — and learns from my own mistakes along the way.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Start a project</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <form id="contact-form">
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div>
+            <label for="message">Tell me about your project</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <div>
+            <button type="submit" id="submit-btn" class="btn primary" style="border:none; cursor:pointer; font-family:'IBM Plex Mono', monospace;">Send message</button>
+          </div>
+          <p class="form-status" id="form-status"></p>
+        </form>
+      </div>
+      <div class="contact-direct">
+        <div class="seal">C&amp;C</div>
+        <p><strong>Prefer email?</strong></p>
+        <p>Write directly to<br><a href="mailto:badfobiaua@gmail.com">badfobiaua@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Craft &amp; Code</p>
+    <p>badfobiaua@gmail.com</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('name').value;
+  var email = document.getElementById('email').value;
+  var message = document.getElementById('message').value;
+  var subject = 'New project inquiry from ' + name;
+  var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+  var mailto = 'mailto:badfobiaua@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  window.location.href = mailto;
+  document.getElementById('form-status').textContent = 'Opening your email app...';
+});
+</script>
+
+</body>
+</html>
